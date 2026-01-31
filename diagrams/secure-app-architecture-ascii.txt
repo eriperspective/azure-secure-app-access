@@ -1,0 +1,43 @@
+# Architecture Overview
+
+This project deploys a secure application environment that accesses Azure Storage and Key Vault using managed identity. The application retrieves secrets from Key Vault and interacts with Storage without storing credentials.
+
+## Components
+
+1. Resource group for all resources.
+2. Storage Account with private endpoint.
+3. Key Vault with RBAC and firewall restrictions.
+4. Function App with managed identity.
+5. Log Analytics workspace for diagnostics.
+6. Private DNS zone for name resolution.
+
+## ASCII Architecture Diagram
+
++-----------------------------+
+|        Resource Group       |
++-----------------------------+
+|
+|
++-----------------------------+
+|     Virtual Network         |
++-----------------------------+
+|
+|
++-----------------------------+       +-----------------------------+
+| Private Endpoint (Storage)  | ----> |     Storage Account         |
++-----------------------------+       +-----------------------------+
+|
+|
++-----------------------------+       +-----------------------------+
+| Private Endpoint (KeyVault) | ----> |         Key Vault           |
++-----------------------------+       +-----------------------------+
+|
+|
++-----------------------------+
+|      Function App (MI)      |
++-----------------------------+
+|
+|
++-----------------------------+
+|   Log Analytics Workspace   |
++-----------------------------+
