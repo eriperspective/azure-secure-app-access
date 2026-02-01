@@ -24,5 +24,7 @@ azure-secure-app-access/
 │   ├── storage.tf
 │   └── variables.tf
 │
+├── .gitignore
+├── LICENSE
 └── README.md
 
